@@ -1,0 +1,24 @@
+artifact_path: file:D:/Python Projects/NetworkSecurity/mlruns/0/models/m-bf17b42fc9f04244b3da73f3865b4f3d/artifacts
+flavors:
+  python_function:
+    env:
+      conda: conda.yaml
+      virtualenv: python_env.yaml
+    loader_module: mlflow.sklearn
+    model_path: model.skops
+    predict_fn: predict
+    python_version: 3.14.7
+  sklearn:
+    code: null
+    pickled_model: model.skops
+    serialization_format: skops
+    sklearn_version: 1.9.1
+    skops_trusted_types:
+    - sklearn.tree._tree.Tree
+mlflow_version: 3.18.0
+model_id: m-bf17b42fc9f04244b3da73f3865b4f3d
+model_size_bytes: 30778981
+model_uuid: m-bf17b42fc9f04244b3da73f3865b4f3d
+prompts: null
+run_id: c9ee624e28fe4311bf0ff06062c4f5a9
+utc_time_created: '2026-11-28 14:56:08.350734'
