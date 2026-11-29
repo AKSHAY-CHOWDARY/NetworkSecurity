@@ -82,6 +82,13 @@ jobs:
               run: |
                 docker pull "$ECR_REGISTRY/$ECR_REPOSITORY:latest"
 
+            - name: Stop and remove previous container
+              run: |
+                if docker container inspect networksecurity >/dev/null 2>&1; then
+                  docker stop networksecurity
+                  docker rm networksecurity
+                fi
+
             - name: Run docker image to serve users
               env:
                 ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
