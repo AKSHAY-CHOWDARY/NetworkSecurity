@@ -22,8 +22,6 @@ from sklearn.ensemble import (
 import mlflow
 import dagshub
 
-dagshub.init(repo_owner='AKSHAY-CHOWDARY', repo_name='NetworkSecurity', mlflow=True)
-
 
 class ModelTrainer:
     def __init__(self, model_trainer_config:ModelTrainerConfig, data_transformation_artifact:DataTransformationArtifact):
@@ -147,6 +145,11 @@ class ModelTrainer:
 
     def initiate_model_trainer(self)->ModelTrainerArtifact:
         try:
+            if not os.getenv("DAGSHUB_USER_TOKEN"):
+                raise RuntimeError("DAGSHUB_USER_TOKEN is required for DagsHub MLflow tracking")
+
+            dagshub.init(repo_owner='AKSHAY-CHOWDARY', repo_name='NetworkSecurity', mlflow=True)
+
             train_file_path = self.data_transformation_artifact.transformed_train_file_path
             test_file_path = self.data_transformation_artifact.transformed_test_file_path
 

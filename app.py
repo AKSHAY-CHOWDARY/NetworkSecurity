@@ -8,7 +8,6 @@ from dotenv import load_dotenv
 load_dotenv()
 
 mongo_db_url = os.getenv("MONGO_DB_URI")
-print(mongo_db_url)
 
 import pymongo
 from networksecurity.exception.exception import NetworkSecurityException
@@ -60,9 +59,6 @@ async def train_route():
     except Exception as e:
         raise NetworkSecurityException(e, sys)
 
-if __name__=="__main__":
-    app_run(app, host="0.0.0.0", port = 8080)
-
 @app.post("/predict")
 async def predict_route(request:Request, file:UploadFile=File(...)):
     try:
@@ -85,3 +81,6 @@ async def predict_route(request:Request, file:UploadFile=File(...)):
 
     except Exception as e:
         raise NetworkSecurityException(e, sys)
+
+if __name__=="__main__":
+    app_run(app, host="0.0.0.0", port = 8080)
